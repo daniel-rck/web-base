@@ -29,6 +29,8 @@ We use spec-driven development:
    - `bun run typecheck`
    - `bun run lint`
    - `bun run test`
+
+   `bun run format` applies oxfmt; `cli/templates/` and `*.md` are excluded from it.
 4. **Commit messages use conventional commits** (`feat:`, `fix:`, `chore:`, `docs:`, `refactor:`).
 
 ## Implementation guidance
@@ -37,6 +39,10 @@ We use spec-driven development:
 - One concern per file. Helpers that have grown past ~150 lines probably want splitting.
 - oxlint lints, oxfmt formats — don't add ESLint, Prettier or Biome configs.
 - Bun is the runtime + package manager. Don't introduce npm/yarn/pnpm lock files.
+- `cli/dist/index.js` is committed, because `bunx github:…` runs it without a build. After any change under `cli/src/` run `bun run build` and commit the bundle; CI fails when it is stale.
+- Docs are tested: `cli/src/docs/*.test.ts` checks the hue table, theme tokens, pins, workflow hardening and the skill against the code. Fix the doc or the code, not the test.
+- Dependency versions for the apps live only in `cli/templates/pins.json`. Templates are tested in `cli/template-tests/`.
+- User-visible changes go into `CHANGELOG.md` under `[Unreleased]`; versioning rules are in spec 02.
 - The CLI must run via `bunx github:daniel-rck/web-base ...` after `bun run build`. Verify with the `tools-ci.yml` workflow.
 
 ## When something isn't in the specs
