@@ -36,15 +36,15 @@ The root `package.json` declares the CLI binary so `bunx github:daniel-rck/web-b
   },
   "dependencies": {
     "citty": "^0.2.2",
-    "consola": "^3.4.0",
+    "consola": "^3.4.2",
     "pathe": "^2.0.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.3",
+    "@types/node": "^26.6.12",
     "oxfmt": "^0.71.0",
-    "oxlint": "^1.86.0",
+    "oxlint": "^1.98.0",
     "typescript": "~7.0.2",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }
 ```
