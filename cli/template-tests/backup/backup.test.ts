@@ -55,5 +55,12 @@ describe("backup", () => {
     await expect(restoreBackup(db, file)).rejects.toBeDefined();
     expect(await db.get("tenants", "t1")).toMatchObject({ name: "Erika" });
     expect(await db.count("notes")).toBe(1);
+    // An invalid key throws at once, before a request exists.
+    tenants.records.splice(0, tenants.records.length, { v: { id: { $date: "x" }, name: "a" } });
+    await expect(restoreBackup(db, file)).rejects.toBeDefined();
+    tenants.records.splice(0, tenants.records.length, { v: { id: true, name: "a" } });
+    await expect(restoreBackup(db, file)).rejects.toBeDefined();
+    expect(await db.get("tenants", "t1")).toMatchObject({ name: "Erika" });
+    expect(await db.count("notes")).toBe(1);
   });
 });

@@ -55,6 +55,10 @@ hand and leave `vitest` / `@vitest/ui` as `pins` reports them (see
 
 ### Fixed
 
+- **A failed restore leaves the data alone.** `restoreBackup()` (backup
+  template) emptied the stores when a record had an invalid key: `put()` threw
+  before the transaction could notice, and the queued clears were committed.
+  Apps with the backup block take it with `web-base update backup --apply`.
 - **Usage is plain text when piped.** citty 0.2's usage printer colours its
   output even into a pipe and bypasses consola; `--help` now goes through
   consola and keeps colours for a terminal only (and never with `NO_COLOR`).

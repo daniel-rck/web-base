@@ -34,29 +34,26 @@ because those files are written against oxfmt's formatting rules.
 Snapshot of 2026-10-08 (stamps read from each app's `package.json` on `main`).
 ErinnerMich, Hausverwaltung, Minispiele, Tennisturnier and Zeiterfassung
 migrated to 0.6.0 that day, one PR each, and pin `web-base-check.yml@v0.6.0`.
-The rows for HamsterFlight, Pizzateig, Tankzettel and Tonspur are unchanged
-from the 2026-10-02 snapshot; those four still wire the check `@main`. Since
-0.6.0 the check runs the CLI at the app's stamped version, so `main` no longer
-breaks them. Malbuch joined on 2026-10-20: scaffolded with `init` from `main`
+HamsterFlight, Pizzateig, Tankzettel and Tonspur followed; their rows are from
+2026-12-25. Since 0.6.0 the check runs the CLI at the app's stamped version, so
+`main` no longer breaks an app. Malbuch joined on 2026-10-20: scaffolded with `init` from `main`
 (stamp 0.6.0, the `[Unreleased]` pins), the tenth app and the first one born on
 the base rather than migrated onto it.
 
 | App | Stamp | Lint | Router | Storage | PWA | Worker | CI | Layout |
 |---|---|---|---|---|---|---|---|---|
 | ErinnerMich | 0.6.0 | oxc | react-router 7 (`createBrowserRouter`) | idb + own BroadcastChannel hooks | injectManifest, prompt | Assets + `/healthz` (no API) | reusable; check `@v0.6.0` | own shell over base tokens |
-| HamsterFlight | 0.5.0 | oxc | — | — | — | Assets only | reusable + own gates | — (canvas game) |
+| HamsterFlight | 0.6.0 | oxc | — | — | — | Assets only | reusable + own gates | — (canvas game) |
 | Hausverwaltung | 0.6.0 | oxc | react-router 7 (`createHashRouter`) | idb + query layer | injectManifest, prompt | Assets + own R2/KV sync (not the template) | reusable; check `@v0.6.0` strict | own design system |
 | Malbuch | 0.6.0 | oxc | react-router 7 (one route) | idb | injectManifest, prompt (own icon, no `UpdatePrompt`) | Assets only | reusable; check `@v0.6.0` strict | own text-free kids' UI over base tokens |
 | Minispiele | 0.6.0 | oxc | react-router 7 | idb (prepared, unused) | injectManifest, prompt | Assets + `/api` | own (gates + bundle budget + e2e); check `@v0.6.0` | base, partial (no `AppShell`/`AppNav`/`PageHeader`) |
-| Pizzateig | 0.3.1 | Biome | react-router 7 | idb | injectManifest | Assets + `/api` | reusable | base + warm fork |
-| Tankzettel | 0.5.0 | oxc | react-router 7 | idb | injectManifest | Assets + `/api` | reusable + guard | **base, zero drift** |
+| Pizzateig | 0.6.0 | oxc | react-router 7 | idb | injectManifest | Assets + `/api` | reusable | base + warm fork |
+| Tankzettel | 0.6.0 | oxc | react-router 7 | idb | injectManifest | Assets + `/api` | reusable + guard | **base, zero drift** |
 | Tennisturnier | 0.6.0 | oxc | react-router 7 | idb | injectManifest, prompt | Assets + KV sync | reusable; check `@v0.6.0` strict | base |
-| Tonspur | 0.5.0 | oxc | react-router 7 | idb | injectManifest | Assets | reusable | base + game skin |
-| Zeiterfassung | 0.6.0 | oxc | react-router 7 | idb | injectManifest, prompt | Assets + `/api` | reusable; check `@v0.6.0` strict + pins | base |
+| Tonspur | 0.6.0 | oxc | react-router 7 | idb | injectManifest | Assets | reusable | base + game skin |
+| Zeiterfassung | 0.6.0 | oxc | react-router 7 | idb | injectManifest, prompt | Assets + `/api` | reusable; check `@v0.6.0` strict | base |
 
-Only Pizzateig still lints with Biome: it takes `web-base add oxc` first (see
-the 0.4.0 CHANGELOG entry). Hausverwaltung and Minispiele switched as part of
-their 0.6.0 migration.
+Every app lints with oxc.
 
 Minispiele runs the check without `strict`: it keeps its own shell, theme
 (settings blob) and update UI, so `AppShell`, `AppNav`, `PageHeader`,
@@ -213,7 +210,7 @@ check. The CHANGELOG's *Migration* section has the snippets; in short:
    | Zeiterfassung | 230 → 255 |
    | Hausverwaltung | 250 → 280 |
    | ErinnerMich | 285 → 305 |
-   | Tonspur | 320 → 330 |
+   | Tonspur | 320 → 80 (its marquee gold, instead of the table's 330) |
    | Pizzateig, Tankzettel | unchanged |
 
 5. Grep the app's own code for `text-white`, `focus-visible:outline-none`
