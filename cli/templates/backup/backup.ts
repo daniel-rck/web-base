@@ -96,12 +96,20 @@ export async function restoreBackup<S>(
   const tx = db.transaction(names, "readwrite");
   // Only IDB requests may be awaited inside the transaction; queue them all, then wait.
   const requests: Promise<unknown>[] = [];
-  for (const name of names) {
-    const store = tx.objectStore(name);
-    requests.push(store.clear());
-    for (const { key, value } of records.get(name) ?? []) {
-      requests.push(key === undefined ? store.put(value) : store.put(value, key));
+  try {
+    for (const name of names) {
+      const store = tx.objectStore(name);
+      requests.push(store.clear());
+      for (const { key, value } of records.get(name) ?? []) {
+        requests.push(key === undefined ? store.put(value) : store.put(value, key));
+      }
     }
+  } catch (error) {
+    // put() throws at once for an invalid key. The transaction would still commit the
+    // clears queued before it, so take it back.
+    tx.abort();
+    await Promise.allSettled([...requests, tx.done]);
+    throw error;
   }
   await Promise.all([...requests, tx.done]);
   for (const name of names) notifyMutation(name);
