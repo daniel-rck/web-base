@@ -1,6 +1,7 @@
 import { type IDBPDatabase, openDB } from "idb";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { exportBackup, importBackup, restoreBackup, wipeAllData } from "../../lib/backup/backup.ts";
+import { encodeValue } from "../../lib/backup/codec.ts";
 import { BackupError } from "../../lib/backup/format.ts";
 
 let db: IDBPDatabase;
@@ -44,6 +45,16 @@ describe("backup", () => {
     };
     await expect(restoreBackup(db, extra)).rejects.toBeInstanceOf(BackupError);
     await expect(importBackup(db, "{ kein json")).rejects.toThrow(/keine gültige Sicherung/);
+  });
+
+  it("refuses to export a value it can't restore, instead of writing {}", async () => {
+    const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, [
+      "encrypt",
+    ]);
+    // fake-indexeddb can't store a CryptoKey, browsers can; both store a RegExp.
+    await expect(encodeValue({ id: "k", key })).rejects.toBeInstanceOf(BackupError);
+    await db.put("tenants", { id: "t2", pattern: /miete/i });
+    await expect(exportBackup(db)).rejects.toBeInstanceOf(BackupError);
   });
 
   it("changes nothing when one record fails", async () => {

@@ -69,9 +69,11 @@ export async function encodeValue(value: unknown): Promise<unknown> {
   if (value instanceof Set)
     return tag("set", { v: await Promise.all([...value].map(encodeValue)) });
   if (Array.isArray(value)) return Promise.all(value.map(encodeValue));
-  if (typeof value === "object") {
+  // Plain objects only: a CryptoKey, RegExp or Error has no enumerable data and
+  // would turn into `{}`.
+  if (Object.prototype.toString.call(value) === "[object Object]") {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = await encodeValue(v);
+    for (const [k, v] of Object.entries(value as object)) out[k] = await encodeValue(v);
     // A real `$wb` key is escaped, so it can never be mistaken for a tag.
     return TAG in out ? tag("obj", { v: out }) : out;
   }

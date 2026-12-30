@@ -52,7 +52,8 @@ export function BackupCard<S>({ getDB, beforeWipe, migrate }: BackupCardProps<S>
   const onExport = async () => {
     try {
       const db = await getDB();
-      const date = new Date().toISOString().slice(0, 10);
+      // Swedish writes dates as YYYY-MM-DD; toISOString() would give the UTC day.
+      const date = new Date().toLocaleDateString("sv-SE");
       download(`${db.name}-sicherung-${date}.json`, JSON.stringify(await exportBackup(db)));
       const now = new Date().toLocaleString("de-DE");
       try {

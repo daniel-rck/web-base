@@ -59,6 +59,11 @@ hand and leave `vitest` / `@vitest/ui` as `pins` reports them (see
   template) emptied the stores when a record had an invalid key: `put()` threw
   before the transaction could notice, and the queued clears were committed.
   Apps with the backup block take it with `web-base update backup --apply`.
+- **A backup refuses what it can't restore.** `encodeValue()` wrote a
+  `CryptoKey`, `RegExp`, `Error` or any other non-plain object as `{}`, and the
+  loss showed only on restore; the export now fails with a message. The file
+  name carries the local day instead of the UTC one, which was yesterday until
+  1 or 2 a.m. in Germany. `web-base update backup --apply`.
 - **Usage is plain text when piped.** citty 0.2's usage printer colours its
   output even into a pipe and bypasses consola; `--help` now goes through
   consola and keeps colours for a terminal only (and never with `NO_COLOR`).
