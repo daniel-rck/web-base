@@ -68,6 +68,9 @@ hand and leave `vitest` / `@vitest/ui` as `pins` reports them (see
   (router template) knew the errors for a gone script chunk, but not Vite's
   "Unable to preload CSS", and showed the generic error page.
   `web-base update router --apply`.
+- **The iOS install help is centred.** Tailwind's reset removes the
+  `<dialog>`'s `margin: auto`, so `InstallButton` (layout template) opened it
+  in the top left corner. `web-base update layout --apply`.
 - **Usage is plain text when piped.** citty 0.2's usage printer colours its
   output even into a pipe and bypasses consola; `--help` now goes through
   consola and keeps colours for a terminal only (and never with `NO_COLOR`).
