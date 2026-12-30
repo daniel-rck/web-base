@@ -36,6 +36,9 @@ Reserved for the semantic tokens: danger 25, warning 80, success 150, info
 full since Malbuch took 355 (the template default): a new app needs a rule
 change in `04-layout-system.md` before it gets an accent of its own.
 
+Tonspur deliberately runs `80` (its marquee gold) instead of its slot 330;
+leave it.
+
 Change *only* `--accent-h` in `theme.css` to change the app's accent. All
 tokens live in `tokens.css` (owned by web-base, never edited); all accent
 shades derive from the hue via OKLCH. Text on a semantic tint uses the

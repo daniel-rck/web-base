@@ -61,8 +61,10 @@ Minispiele runs the check without `strict`: it keeps its own shell, theme
 `check --strict` reports layout and pwa as partially adopted. Its `CLAUDE.md`
 records this.
 
-`daniel-rck/Codes` also carries a `webBase` stamp (0.2.1) but is not part of
-the fleet listed here; whether it joins is open.
+`daniel-rck/Codes` (hue 190) and `daniel-rck/Tiere` (hue 355, like Malbuch)
+also carry a `webBase` stamp (0.6.0) and call the reusable workflows at
+`@v0.6.0`, but are not part of the fleet listed here, so `notify-apps.yml`
+opens no update issue in them; whether they join is open.
 
 **Tankzettel is the reference implementation.** Its `src/lib/ui/` was
 byte-identical to the template except for the `--accent-h` line, and it was the
