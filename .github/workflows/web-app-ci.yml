@@ -1,7 +1,7 @@
 name: Web App CI
 
 # Reusable workflow: every app's CI calls this for lint, typecheck, test and
-# build. It runs in nine app repos, so every action is pinned by commit SHA
+# build. It runs in every app repo, so every action is pinned by commit SHA
 # (Dependabot keeps the pins fresh) and the job only gets `contents: read`.
 # Inputs and the caller pattern: docs/specs/06-workflows.md.
 

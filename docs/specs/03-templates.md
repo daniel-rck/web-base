@@ -632,7 +632,8 @@ delete it. Needs `storage` (`src/lib/db/mutations.ts`) and `layout`.
 Files (→ `src/lib/backup/`, owned unless marked):
 - `codec.ts` — `encodeValue`/`decodeValue`: JSON with tagged objects for
   `Date`, `Map`, `Set`, `Blob`/`File`, `ArrayBuffer`/typed arrays, `undefined`,
-  `NaN`/`±Infinity`, `bigint`; a real `$wb` key is escaped
+  `NaN`/`±Infinity`, `bigint`; a real `$wb` key is escaped. Any other object
+  (`CryptoKey`, `RegExp`, `Error`, …) fails the export instead of becoming `{}`
 - `format.ts` — the `BackupFile` envelope (`format: "web-base-backup"`,
   `formatVersion: 1`, `app` = the IndexedDB name, `dbVersion`, `exportedAt`,
   per-store `keyPath`/`autoIncrement`/`records`), `parseBackupFile`,

@@ -44,7 +44,7 @@ export function InstallButton() {
         <dialog
           ref={attachDialog}
           aria-labelledby={titleId}
-          className="rounded-lg border border-border bg-surface p-0 text-fg backdrop:bg-black/40 max-w-sm w-[min(90vw,24rem)]"
+          className="m-auto rounded-lg border border-border bg-surface p-0 text-fg backdrop:bg-black/40 max-w-sm w-[min(90vw,24rem)]"
         >
           <div className="p-5">
             <div className="flex items-center gap-2 mb-3">

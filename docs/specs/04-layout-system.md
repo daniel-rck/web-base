@@ -54,6 +54,9 @@ Per-app hues:
 | Tonspur | Magenta | `330` | `#952c8f` |
 | Malbuch | Himbeere | `355` | `#a71f65` |
 
+Tonspur doesn't use its slot: it sets `80`, its marquee gold (see
+`08-app-migrations.md`), on top of `warning`. 330 stays reserved for it.
+
 HamsterFlight is not in the table: it is not a Tailwind app (a pixi.js canvas
 game with no `theme.css`) — excluded by decision, not by omission.
 
