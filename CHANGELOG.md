@@ -64,6 +64,10 @@ hand and leave `vitest` / `@vitest/ui` as `pins` reports them (see
   loss showed only on restore; the export now fails with a message. The file
   name carries the local day instead of the UTC one, which was yesterday until
   1 or 2 a.m. in Germany. `web-base update backup --apply`.
+- **A missing stylesheet after a deploy offers „Neu laden".** `RouteError`
+  (router template) knew the errors for a gone script chunk, but not Vite's
+  "Unable to preload CSS", and showed the generic error page.
+  `web-base update router --apply`.
 - **Usage is plain text when piped.** citty 0.2's usage printer colours its
   output even into a pipe and bypasses consola; `--help` now goes through
   consola and keeps colours for a terminal only (and never with `NO_COLOR`).

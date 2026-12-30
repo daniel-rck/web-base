@@ -6,7 +6,7 @@ import { NotFound } from "./NotFound.tsx";
 // What browsers say when a lazy route chunk is gone — typically a deploy
 // replaced the build while this tab still ran the old one.
 const CHUNK_ERROR =
-  /dynamically imported module|Importing a module script failed|module script|Loading chunk/i;
+  /dynamically imported module|Importing a module script failed|module script|Loading chunk|Unable to preload CSS/i;
 
 const reload = () => window.location.reload();
 

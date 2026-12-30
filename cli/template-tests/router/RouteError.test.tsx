@@ -23,9 +23,13 @@ function renderAt(path: string, Component: () => never) {
 }
 
 describe("RouteError", () => {
-  it("offers a reload when a lazy chunk failed to load", async () => {
+  it.each([
+    "Failed to fetch dynamically imported module: /assets/Page-abc.js",
+    // Vite preloads a chunk's stylesheet before the import and fails there first.
+    "Unable to preload CSS for /assets/Page-abc.css",
+  ])("offers a reload when a lazy chunk failed to load: %s", async (message) => {
     renderAt("/boom", () => {
-      throw new TypeError("Failed to fetch dynamically imported module: /assets/Page-abc.js");
+      throw new Error(message);
     });
     expect(
       await screen.findByRole("heading", { name: "Neue Version verfügbar" }),
